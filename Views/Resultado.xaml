@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Agenda15_ds_HericlysChiminez.Views.Resultado"
+    Title="Resumo do Evento">
+
+    <ScrollView >
+        <VerticalStackLayout Spacing="15">
+
+            <Label Text="Resumo do Evento Cadastrado" 
+                   FontSize="Large" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="#512BD4" />
+
+            <Border Stroke="#512BD4" StrokeThickness="2" Padding="15">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="{Binding Nome, StringFormat='Nome: {0}'}" FontSize="Medium" FontAttributes="Bold" />
+                    <Label Text="{Binding Local, StringFormat='Local: {0}'}" FontSize="Medium" />
+                    <Label Text="{Binding DataInicio, StringFormat='Início: {0:dd/MM/yyyy}'}" FontSize="Medium" />
+                    <Label Text="{Binding DataTermino, StringFormat='Término: {0:dd/MM/yyyy}'}" FontSize="Medium" />
+
+                    <Label Text="{Binding DuracaoDias, StringFormat='Duração: {0} dia(s)'}" FontSize="Medium" TextColor="Green" FontAttributes="Bold" />
+                    <Label Text="{Binding NumeroParticipantes, StringFormat='Participantes: {0}'}" FontSize="Medium" />
+                    <Label Text="{Binding CustoPorParticipante, StringFormat='Custo por Pessoa: R$ {0:C}'}" FontSize="Medium" />
+
+                    <Label Text="{Binding CustoTotal, StringFormat='Custo Total: R$ {0:F2}'}" 
+                           FontSize="Large" 
+                           TextColor="Red" 
+                           FontAttributes="Bold" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Voltar" 
+                    Clicked="OnVoltarClicked" 
+                    BackgroundColor="Gray" 
+                    TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
